@@ -13,17 +13,40 @@ Algorithm:
  
 Program:
 
-//type your code here
-
-
+    #include <stdio.h>
+    struct Input
+    {
+        int x;
+        int y;
+    };
+    
+    struct Output
+    {
+        int sum;
+    };
+    
+    struct Output add(struct Input in) 
+    {
+        struct Output out;
+        out.sum = in.x + in.y;
+        return out;
+    }
+    
+    int main() {
+        struct Input values;
+        struct Output result;
+        scanf("%d", &values.x);
+        scanf("%d", &values.y);
+        result = add(values);
+        printf("%d\n", result.sum);
+    
+        return 0;
+    }
 
 
 Output:
 
-//paste your output screenshots here
-
-
-
+<img width="884" height="316" alt="image" src="https://github.com/user-attachments/assets/6163e5ae-0475-4d46-9605-c56ad4f2d4f4" />
 
 
 Result:
