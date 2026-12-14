@@ -10,11 +10,33 @@ Algorithm:
  
 Program:
 
-//type your code here
-
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    struct node {
+        int data;
+        struct node *next;
+    };
+    
+    struct node *head = NULL;
+    
+    void search(char data){
+        struct node *temp = head;
+        int pos = 0;
+    
+    while(temp != NULL) {
+        if(temp->data == data) {
+            printf("Element found at position %d\n", pos);        
+            }
+        temp = temp->next;
+        pos++;
+    }
+    printf("Element not found\n");
+     }
 Output:
 
-//paste your output here
+
+<img width="568" height="400" alt="16" src="https://github.com/user-attachments/assets/8f55fd9a-6fce-4a8d-b059-e15ff93b2031" />
 
 
 
@@ -34,11 +56,38 @@ Algorithm:
  
 Program:
 
-//type your code here
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    struct node {
+        char data;
+        struct node *next;
+    };
+    
+    struct node *head = NULL;
+    
+    void insert(char data) {
+        struct node *newnode, *temp;
+    
+    newnode = (struct node *)malloc(sizeof(struct node));
+    newnode->data = data;
+    newnode->next = NULL;
+    
+    if(head == NULL) {
+        head = newnode;
+    } else {
+        temp = head;
+        while(temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = newnode;
+    }
+    }
 
 Output:
 
-//paste your output here
+
+<img width="377" height="342" alt="17" src="https://github.com/user-attachments/assets/879e2e4f-61de-4c6c-b0ea-ca2ad939d833" />
 
  
 Result:
@@ -57,12 +106,31 @@ Algorithm:
 4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 Program:
-
-//type your code here
+     
+     #include <stdio.h>
+     #include <stdlib.h>
+     
+     struct node {
+         int data;
+         struct node *next;
+         struct node *prev;
+     };
+     
+     struct node *head = NULL;
+     
+     void display() {
+         struct node *temp = head;
+    
+    printf("Doubly linked list: ");
+    while(temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+    }
 
 Output:
-
-//paste your output here
+<img width="382" height="464" alt="18" src="https://github.com/user-attachments/assets/eb3a90d1-9dc8-47d4-9595-b1331a0da398" />
 
 
 Result:
@@ -83,11 +151,41 @@ Algorithm:
  
 Program:
 
-//type your code here
-
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    struct node {
+        float data;
+        struct node *next;
+        struct node *prev;
+    };
+    
+    struct node *head = NULL;
+    
+    static struct node* create_node(float data) {
+        struct node *newnode = (struct node *)malloc(sizeof(struct node));
+        newnode->data = data;
+        newnode->next = NULL;
+        newnode->prev = NULL;
+        return newnode;
+    }
+    void insert(float data) {
+        struct node *newnode = create_node(data);
+        if(head == NULL) {
+            head = newnode;
+            return;
+        }
+        struct node *temp = head;
+        while(temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = newnode;
+        newnode->prev = temp;
+    }
 Output:
 
-//paste your output here
+
+<img width="447" height="611" alt="19" src="https://github.com/user-attachments/assets/016008cb-5103-4c6b-9ef0-b006704b2bb3" />
 
 
 Result:
@@ -125,17 +223,41 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    struct Node{
+        char data; 
+        struct Node *next;
+    }*head;
+    void delete()
+    {
+        if(head==NULL){
+            printf("List is empty\n");
+            return;
+        }
+        else if(head->next==NULL){
+            head=NULL;
+            free(head);
+            printf("Node deleted from the begining ...\n");
+        }
+        else{
+            struct Node *ptr;
+            ptr=head;
+            head=head->next;
+            free(ptr);
+            printf("Node deleted from the begining ...\n");
+        }
+    }
+
 
 Output:
 
-//paste your output here
-
-
-
+<img width="945" height="627" alt="20" src="https://github.com/user-attachments/assets/93896836-36be-4053-a529-d5a2098796fb" />
 
 
 Result:
+
 Thus, the function that deletes a given element from a linked list is verified successfully.
 
 
